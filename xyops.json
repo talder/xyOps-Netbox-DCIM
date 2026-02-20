@@ -1,0 +1,4331 @@
+{
+	"type": "xypdf",
+	"description": "xyOps Portable Data Object",
+	"version": "1.0",
+	"xyops": "1.0.1",
+	"items": [
+		{
+			"type": "plugin",
+			"data": {
+				"id": "nbx1dcim00001",
+				"title": "NetBox DCIM",
+				"enabled": true,
+				"type": "event",
+				"command": "pwsh",
+				"scriptFile": "dcim.ps1",
+				"groups": [],
+				"format": "",
+				"params": [
+					{
+						"id": "tool",
+						"title": "Tool",
+						"type": "toolset",
+						"caption": "Select a DCIM tool.",
+						"locked": false,
+						"data": {
+							"tools": [
+								{
+									"id": "listSites",
+									"title": "Sites - List",
+									"description": "List all sites with optional filters.",
+									"fields": [
+										{
+											"id": "siteNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by site name."
+										},
+										{
+											"id": "siteStatusFilter",
+											"title": "Status",
+											"type": "select",
+											"value": "All [all], Active [active], Planned [planned], Staging [staging], Decommissioning [decommissioning], Retired [retired]",
+											"caption": "Filter sites by status."
+										}
+									]
+								},
+								{
+									"id": "getSiteById",
+									"title": "Sites - Get by NetBox ID",
+									"description": "Get a single site by its NetBox ID.",
+									"fields": [
+										{
+											"id": "siteId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the site."
+										}
+									]
+								},
+								{
+									"id": "getSiteByName",
+									"title": "Sites - Get by Name",
+									"description": "Find a site by its name.",
+									"fields": [
+										{
+											"id": "siteName",
+											"title": "Site Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name of the site to find (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getSiteByDescription",
+									"title": "Sites - Get by Description",
+									"description": "Find sites matching a description.",
+									"fields": [
+										{
+											"id": "siteDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for sites containing this description."
+										}
+									]
+								},
+								{
+									"id": "createSite",
+									"title": "Sites - Create",
+									"description": "Create a new site in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the site name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newSiteName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the new site."
+										},
+										{
+											"id": "newSiteSlug",
+											"title": "Slug",
+											"type": "text",
+											"value": "",
+											"caption": "URL-friendly slug (auto-generated from name if empty)."
+										},
+										{
+											"id": "newSiteStatus",
+											"title": "Status",
+											"type": "select",
+											"value": "Active [active], Planned [planned], Staging [staging], Decommissioning [decommissioning], Retired [retired]",
+											"caption": "Status for the new site."
+										},
+										{
+											"id": "newSiteDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description for the new site."
+										}
+									]
+								},
+								{
+									"id": "deleteSite",
+									"title": "Sites - Delete",
+									"description": "Delete a site from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteSiteId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the site to delete."
+										}
+									]
+								},
+								{
+									"id": "listDevices",
+									"title": "Devices - List",
+									"description": "List all devices with optional filters.",
+									"fields": [
+										{
+											"id": "deviceNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device name."
+										},
+										{
+											"id": "deviceSiteFilter",
+											"title": "Site",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by site name or slug."
+										},
+										{
+											"id": "deviceRoleFilter",
+											"title": "Role",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device role name or slug."
+										},
+										{
+											"id": "deviceStatusFilter",
+											"title": "Status",
+											"type": "select",
+											"value": "All [all], Active [active], Planned [planned], Staged [staged], Failed [failed], Offline [offline], Decommissioning [decommissioning], Inventory [inventory]",
+											"caption": "Filter devices by status."
+										}
+									]
+								},
+								{
+									"id": "getDeviceById",
+									"title": "Devices - Get by NetBox ID",
+									"description": "Get a single device by its NetBox ID.",
+									"fields": [
+										{
+											"id": "deviceId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the device."
+										}
+									]
+								},
+								{
+									"id": "getDeviceByName",
+									"title": "Devices - Get by Name",
+									"description": "Find a device by its name.",
+									"fields": [
+										{
+											"id": "deviceName",
+											"title": "Device Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name of the device to find (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getDeviceByDescription",
+									"title": "Devices - Get by Description",
+									"description": "Find devices matching a description.",
+									"fields": [
+										{
+											"id": "deviceDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for devices containing this description."
+										}
+									]
+								},
+								{
+									"id": "createDevice",
+									"title": "Devices - Create",
+									"description": "Create a new device in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the device name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newDeviceName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the new device."
+										},
+										{
+											"id": "newDeviceType",
+											"title": "Device Type",
+											"type": "text",
+											"value": "",
+											"caption": "Model name or NetBox ID of the device type."
+										},
+										{
+											"id": "newDeviceRole",
+											"title": "Role",
+											"type": "text",
+											"value": "",
+											"caption": "Role name, slug, or NetBox ID."
+										},
+										{
+											"id": "newDeviceSite",
+											"title": "Site",
+											"type": "text",
+											"value": "",
+											"caption": "Site name, slug, or NetBox ID."
+										},
+										{
+											"id": "newDeviceStatus",
+											"title": "Status",
+											"type": "select",
+											"value": "Active [active], Planned [planned], Staged [staged], Failed [failed], Offline [offline], Decommissioning [decommissioning], Inventory [inventory]",
+											"caption": "Status for the new device."
+										},
+										{
+											"id": "newDeviceSerial",
+											"title": "Serial Number",
+											"type": "text",
+											"value": "",
+											"caption": "Serial number (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteDevice",
+									"title": "Devices - Delete",
+									"description": "Delete a device from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteDeviceId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the device to delete."
+										}
+									]
+								},
+								{
+									"id": "listRacks",
+									"title": "Racks - List",
+									"description": "List all racks with optional filters.",
+									"fields": [
+										{
+											"id": "rackNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by rack name."
+										},
+										{
+											"id": "rackSiteFilter",
+											"title": "Site",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by site name or slug."
+										}
+									]
+								},
+								{
+									"id": "getRackById",
+									"title": "Racks - Get by NetBox ID",
+									"description": "Get a single rack by its NetBox ID.",
+									"fields": [
+										{
+											"id": "rackId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the rack."
+										}
+									]
+								},
+								{
+									"id": "getRackByName",
+									"title": "Racks - Get by Name",
+									"description": "Find a rack by its name.",
+									"fields": [
+										{
+											"id": "rackName",
+											"title": "Rack Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name of the rack to find (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getRackByDescription",
+									"title": "Racks - Get by Description",
+									"description": "Find racks matching a description.",
+									"fields": [
+										{
+											"id": "rackDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for racks containing this description."
+										}
+									]
+								},
+								{
+									"id": "createRack",
+									"title": "Racks - Create",
+									"description": "Create a new rack in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the rack name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newRackName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the new rack."
+										},
+										{
+											"id": "newRackSite",
+											"title": "Site",
+											"type": "text",
+											"value": "",
+											"caption": "Site name, slug, or NetBox ID."
+										},
+										{
+											"id": "newRackStatus",
+											"title": "Status",
+											"type": "select",
+											"value": "Active [active], Planned [planned], Reserved [reserved], Available [available], Deprecated [deprecated]",
+											"caption": "Status for the new rack."
+										},
+										{
+											"id": "newRackHeight",
+											"title": "Height (U)",
+											"type": "text",
+											"variant": "number",
+											"value": 42,
+											"caption": "Rack height in rack units."
+										},
+										{
+											"id": "newRackWidth",
+											"title": "Width",
+											"type": "select",
+											"value": "19 inch [19], 21 inch [21], 23 inch [23]",
+											"caption": "Rack width in inches."
+										},
+										{
+											"id": "newRackDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description for the new rack (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteRack",
+									"title": "Racks - Delete",
+									"description": "Delete a rack from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteRackId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the rack to delete."
+										}
+									]
+								},
+								{
+									"id": "listInterfaces",
+									"title": "Interfaces - List",
+									"description": "List all interfaces with optional filters.",
+									"fields": [
+										{
+											"id": "interfaceDeviceFilter",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device name or NetBox ID."
+										},
+										{
+											"id": "interfaceNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by interface name."
+										},
+										{
+											"id": "interfaceTypeFilter",
+											"title": "Type",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by interface type (e.g., 1000base-t)."
+										}
+									]
+								},
+								{
+									"id": "getInterfaceById",
+									"title": "Interfaces - Get by NetBox ID",
+									"description": "Get a single interface by its NetBox ID.",
+									"fields": [
+										{
+											"id": "interfaceId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the interface."
+										}
+									]
+								},
+								{
+									"id": "getInterfaceByName",
+									"title": "Interfaces - Get by Name",
+									"description": "Find an interface by name on a specific device.",
+									"fields": [
+										{
+											"id": "interfaceDevice",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Device name or NetBox ID (required)."
+										},
+										{
+											"id": "interfaceName",
+											"title": "Interface Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name of the interface to find (e.g., GigabitEthernet0/1)."
+										}
+									]
+								},
+								{
+									"id": "getInterfaceByDescription",
+									"title": "Interfaces - Get by Description",
+									"description": "Find interfaces matching a description.",
+									"fields": [
+										{
+											"id": "interfaceDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for interfaces containing this description."
+										}
+									]
+								},
+								{
+									"id": "createInterface",
+									"title": "Interfaces - Create",
+									"description": "Create a new interface on a device in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the interface name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newInterfaceDevice",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Device name or NetBox ID."
+										},
+										{
+											"id": "newInterfaceName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the interface (e.g., GigabitEthernet0/1)."
+										},
+										{
+											"id": "newInterfaceType",
+											"title": "Type",
+											"type": "select",
+											"value": "Virtual [virtual], 1000BASE-T (1GE) [1000base-t], 10GBASE-T (10GE) [10gbase-t], 25GBASE-X SFP28 (25GE) [25gbase-x-sfp28], 40GBASE-X QSFP+ (40GE) [40gbase-x-qsfp-plus], 100GBASE-X QSFP28 (100GE) [100gbase-x-qsfp28], LAG [lag], Other [other]",
+											"caption": "Interface type."
+										},
+										{
+											"id": "newInterfaceDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description for the interface (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteInterface",
+									"title": "Interfaces - Delete",
+									"description": "Delete an interface from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+									"id": "deleteInterfaceId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the interface to delete."
+										}
+									]
+								},
+								{
+									"id": "listManufacturers",
+									"title": "Manufacturers - List",
+									"description": "List all manufacturers with optional filters.",
+									"fields": [
+										{
+											"id": "manufacturerNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by manufacturer name."
+										}
+									]
+								},
+								{
+									"id": "getManufacturerById",
+									"title": "Manufacturers - Get by NetBox ID",
+									"description": "Get a single manufacturer by its NetBox ID.",
+									"fields": [
+										{
+											"id": "manufacturerId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the manufacturer."
+										}
+									]
+								},
+								{
+									"id": "getManufacturerByName",
+									"title": "Manufacturers - Get by Name",
+									"description": "Find a manufacturer by its name.",
+									"fields": [
+										{
+											"id": "manufacturerName",
+											"title": "Manufacturer Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name of the manufacturer to find (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getManufacturerByDescription",
+									"title": "Manufacturers - Get by Description",
+									"description": "Find manufacturers matching a description.",
+									"fields": [
+										{
+											"id": "manufacturerDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for manufacturers containing this description."
+										}
+									]
+								},
+								{
+									"id": "createManufacturer",
+									"title": "Manufacturers - Create",
+									"description": "Create a new manufacturer in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the manufacturer name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newManufacturerName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the new manufacturer."
+										},
+										{
+											"id": "newManufacturerSlug",
+											"title": "Slug",
+											"type": "text",
+											"value": "",
+											"caption": "URL-friendly slug (auto-generated from name if empty)."
+										},
+										{
+											"id": "newManufacturerDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description for the manufacturer (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteManufacturer",
+									"title": "Manufacturers - Delete",
+									"description": "Delete a manufacturer from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteManufacturerId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the manufacturer to delete."
+										}
+									]
+								},
+								{
+									"id": "listDeviceTypes",
+									"title": "Device Types - List",
+									"description": "List all device types with optional filters.",
+									"fields": [
+										{
+											"id": "deviceTypeModelFilter",
+											"title": "Model",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by model name."
+										},
+										{
+											"id": "deviceTypeManufacturerFilter",
+											"title": "Manufacturer",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by manufacturer name or slug."
+										}
+									]
+								},
+								{
+									"id": "getDeviceTypeById",
+									"title": "Device Types - Get by NetBox ID",
+									"description": "Get a single device type by its NetBox ID.",
+									"fields": [
+										{
+											"id": "deviceTypeId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the device type."
+										}
+									]
+								},
+								{
+									"id": "getDeviceTypeByModel",
+									"title": "Device Types - Get by Model",
+									"description": "Find a device type by its model name.",
+									"fields": [
+										{
+											"id": "deviceTypeModel",
+											"title": "Model",
+											"type": "text",
+											"value": "",
+											"caption": "Model name to find (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getDeviceTypeByDescription",
+									"title": "Device Types - Get by Description",
+									"description": "Find device types matching a description.",
+									"fields": [
+										{
+											"id": "deviceTypeDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for device types containing this description."
+										}
+									]
+								},
+								{
+									"id": "createDeviceType",
+									"title": "Device Types - Create",
+									"description": "Create a new device type in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the values come from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.model)."
+										},
+										{
+											"id": "newDeviceTypeManufacturer",
+											"title": "Manufacturer",
+											"type": "text",
+											"value": "",
+											"caption": "Manufacturer name, slug, or NetBox ID (required)."
+										},
+										{
+											"id": "newDeviceTypeModel",
+											"title": "Model",
+											"type": "text",
+											"value": "",
+											"caption": "Model name for the device type."
+										},
+										{
+											"id": "newDeviceTypeSlug",
+											"title": "Slug",
+											"type": "text",
+											"value": "",
+											"caption": "URL-friendly slug (auto-generated from model if empty)."
+										},
+										{
+											"id": "newDeviceTypePartNumber",
+											"title": "Part Number",
+											"type": "text",
+											"value": "",
+											"caption": "Manufacturer part number (optional)."
+										},
+										{
+											"id": "newDeviceTypeHeight",
+											"title": "Height (U)",
+											"type": "text",
+											"variant": "number",
+											"value": 1,
+											"caption": "Height in rack units (default: 1)."
+										},
+										{
+											"id": "newDeviceTypeDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description for the device type (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteDeviceType",
+									"title": "Device Types - Delete",
+									"description": "Delete a device type from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteDeviceTypeId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the device type to delete."
+										}
+									]
+								},
+								{
+									"id": "listPlatforms",
+									"title": "Platforms - List",
+									"description": "List all platforms with optional filters.",
+									"fields": [
+										{
+											"id": "platformNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by platform name."
+										},
+										{
+											"id": "platformManufacturerFilter",
+											"title": "Manufacturer",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by manufacturer name or slug."
+										}
+									]
+								},
+								{
+									"id": "getPlatformById",
+									"title": "Platforms - Get by NetBox ID",
+									"description": "Get a single platform by its NetBox ID.",
+									"fields": [
+										{
+											"id": "platformId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the platform."
+										}
+									]
+								},
+								{
+									"id": "getPlatformByName",
+									"title": "Platforms - Get by Name",
+									"description": "Find a platform by its name.",
+									"fields": [
+										{
+											"id": "platformName",
+											"title": "Platform Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name of the platform to find (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getPlatformByDescription",
+									"title": "Platforms - Get by Description",
+									"description": "Find platforms matching a description.",
+									"fields": [
+										{
+											"id": "platformDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for platforms containing this description."
+										}
+									]
+								},
+								{
+									"id": "createPlatform",
+									"title": "Platforms - Create",
+									"description": "Create a new platform in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the platform name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newPlatformName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the new platform."
+										},
+										{
+											"id": "newPlatformSlug",
+											"title": "Slug",
+											"type": "text",
+											"value": "",
+											"caption": "URL-friendly slug (auto-generated from name if empty)."
+										},
+										{
+											"id": "newPlatformManufacturer",
+											"title": "Manufacturer",
+											"type": "text",
+											"value": "",
+											"caption": "Manufacturer name, slug, or NetBox ID (optional)."
+										},
+										{
+											"id": "newPlatformDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description for the platform (optional)."
+										}
+									]
+								},
+								{
+									"id": "deletePlatform",
+									"title": "Platforms - Delete",
+									"description": "Delete a platform from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deletePlatformId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the platform to delete."
+										}
+									]
+								},
+								{
+									"id": "listContacts",
+									"title": "Contacts - List",
+									"description": "List all contacts with optional filters.",
+									"fields": [
+										{
+											"id": "contactNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by contact name."
+										},
+										{
+											"id": "contactGroupFilter",
+											"title": "Group",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by contact group name or slug."
+										}
+									]
+								},
+								{
+									"id": "getContactById",
+									"title": "Contacts - Get by NetBox ID",
+									"description": "Get a single contact by its NetBox ID.",
+									"fields": [
+										{
+											"id": "contactId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the contact."
+										}
+									]
+								},
+								{
+									"id": "getContactByName",
+									"title": "Contacts - Get by Name",
+									"description": "Find a contact by name.",
+									"fields": [
+										{
+											"id": "contactName",
+											"title": "Contact Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name of the contact to find (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getContactByDescription",
+									"title": "Contacts - Get by Description",
+									"description": "Find contacts matching a description.",
+									"fields": [
+										{
+											"id": "contactDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for contacts containing this description."
+										}
+									]
+								},
+								{
+									"id": "createContact",
+									"title": "Contacts - Create",
+									"description": "Create a new contact in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the contact name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newContactName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Full name of the contact."
+										},
+										{
+											"id": "newContactTitle",
+											"title": "Title",
+											"type": "text",
+											"value": "",
+											"caption": "Job title (optional)."
+										},
+										{
+											"id": "newContactPhone",
+											"title": "Phone",
+											"type": "text",
+											"value": "",
+											"caption": "Phone number (optional)."
+										},
+										{
+											"id": "newContactEmail",
+											"title": "Email",
+											"type": "text",
+											"value": "",
+											"caption": "Email address (optional)."
+										},
+										{
+											"id": "newContactGroup",
+											"title": "Group",
+											"type": "text",
+											"value": "",
+											"caption": "Contact group name, slug, or NetBox ID (optional)."
+										},
+										{
+											"id": "newContactDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description for the contact (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteContact",
+									"title": "Contacts - Delete",
+									"description": "Delete a contact from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteContactId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the contact to delete."
+										}
+									]
+								},
+								{
+									"id": "listContactRoles",
+									"title": "Contact Roles - List",
+									"description": "List all contact roles.",
+									"fields": [
+										{
+											"id": "contactRoleNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by contact role name."
+										}
+									]
+								},
+								{
+									"id": "getContactRoleById",
+									"title": "Contact Roles - Get by NetBox ID",
+									"description": "Get a single contact role by its NetBox ID.",
+									"fields": [
+										{
+											"id": "contactRoleId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the contact role."
+										}
+									]
+								},
+								{
+									"id": "getContactRoleByName",
+									"title": "Contact Roles - Get by Name",
+									"description": "Find a contact role by name.",
+									"fields": [
+										{
+											"id": "contactRoleName",
+											"title": "Role Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name of the contact role to find (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getContactRoleByDescription",
+									"title": "Contact Roles - Get by Description",
+									"description": "Find contact roles matching a description.",
+									"fields": [
+										{
+											"id": "contactRoleDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for contact roles containing this description."
+										}
+									]
+								},
+								{
+									"id": "createContactRole",
+									"title": "Contact Roles - Create",
+									"description": "Create a new contact role in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the role name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newContactRoleName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the contact role."
+										},
+										{
+											"id": "newContactRoleSlug",
+											"title": "Slug",
+											"type": "text",
+											"value": "",
+											"caption": "URL-friendly slug (auto-generated from name if empty)."
+										},
+										{
+											"id": "newContactRoleDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description for the contact role (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteContactRole",
+									"title": "Contact Roles - Delete",
+									"description": "Delete a contact role from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteContactRoleId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the contact role to delete."
+										}
+									]
+								},
+								{
+									"id": "listContactGroups",
+									"title": "Contact Groups - List",
+									"description": "List all contact groups.",
+									"fields": [
+										{
+											"id": "contactGroupNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by contact group name."
+										}
+									]
+								},
+								{
+									"id": "getContactGroupById",
+									"title": "Contact Groups - Get by NetBox ID",
+									"description": "Get a single contact group by its NetBox ID.",
+									"fields": [
+										{
+											"id": "contactGroupId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the contact group."
+										}
+									]
+								},
+								{
+									"id": "getContactGroupByName",
+									"title": "Contact Groups - Get by Name",
+									"description": "Find a contact group by name.",
+									"fields": [
+										{
+											"id": "contactGroupName",
+											"title": "Group Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name of the contact group to find (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getContactGroupByDescription",
+									"title": "Contact Groups - Get by Description",
+									"description": "Find contact groups matching a description.",
+									"fields": [
+										{
+											"id": "contactGroupDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for contact groups containing this description."
+										}
+									]
+								},
+								{
+									"id": "createContactGroup",
+									"title": "Contact Groups - Create",
+									"description": "Create a new contact group in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the group name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newContactGroupName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the contact group."
+										},
+										{
+											"id": "newContactGroupSlug",
+											"title": "Slug",
+											"type": "text",
+											"value": "",
+											"caption": "URL-friendly slug (auto-generated from name if empty)."
+										},
+										{
+											"id": "newContactGroupParent",
+											"title": "Parent Group",
+											"type": "text",
+											"value": "",
+											"caption": "Parent group name, slug, or NetBox ID (optional)."
+										},
+										{
+											"id": "newContactGroupDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description for the contact group (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteContactGroup",
+									"title": "Contact Groups - Delete",
+									"description": "Delete a contact group from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteContactGroupId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the contact group to delete."
+										}
+									]
+								},
+								{
+									"id": "listContactAssignments",
+									"title": "Contact Assignments - List",
+									"description": "List all contact assignments with optional filters.",
+									"fields": [
+										{
+											"id": "assignmentContactFilter",
+											"title": "Contact",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by contact name or NetBox ID."
+										},
+										{
+											"id": "assignmentContentTypeFilter",
+											"title": "Content Type",
+											"type": "select",
+											"value": "All [all], Site [dcim.site], Device [dcim.device], Rack [dcim.rack], Manufacturer [dcim.manufacturer]",
+											"caption": "Filter by assigned object type."
+										}
+									]
+								},
+								{
+									"id": "getContactAssignmentById",
+									"title": "Contact Assignments - Get by NetBox ID",
+									"description": "Get a single contact assignment by its NetBox ID.",
+									"fields": [
+										{
+											"id": "contactAssignmentId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the contact assignment."
+										}
+									]
+								},
+								{
+									"id": "createContactAssignment",
+									"title": "Contact Assignments - Create",
+									"description": "Create a new contact assignment in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the values come from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data."
+										},
+										{
+											"id": "newAssignmentContentType",
+											"title": "Content Type",
+											"type": "select",
+											"value": "Site [dcim.site], Device [dcim.device], Rack [dcim.rack], Manufacturer [dcim.manufacturer]",
+											"caption": "Type of object to assign the contact to."
+										},
+										{
+											"id": "newAssignmentObjectId",
+											"title": "Object ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the object to assign the contact to."
+										},
+										{
+											"id": "newAssignmentContact",
+											"title": "Contact",
+											"type": "text",
+											"value": "",
+											"caption": "Contact name or NetBox ID."
+										},
+										{
+											"id": "newAssignmentRole",
+											"title": "Role",
+											"type": "text",
+											"value": "",
+											"caption": "Contact role name, slug, or NetBox ID."
+										},
+										{
+											"id": "newAssignmentPriority",
+											"title": "Priority",
+											"type": "select",
+											"value": "Primary [primary], Secondary [secondary], Tertiary [tertiary], Inactive [inactive]",
+											"caption": "Contact priority for this assignment."
+										}
+									]
+								},
+								{
+									"id": "deleteContactAssignment",
+									"title": "Contact Assignments - Delete",
+									"description": "Delete a contact assignment from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteContactAssignmentId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the contact assignment to delete."
+										}
+									]
+								},
+								{
+									"id": "listTags",
+									"title": "Tags - List",
+									"description": "List all tags with optional filters.",
+									"fields": [
+										{
+											"id": "tagNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by tag name."
+										}
+									]
+								},
+								{
+									"id": "getTagById",
+									"title": "Tags - Get by NetBox ID",
+									"description": "Get a single tag by its NetBox ID.",
+									"fields": [
+										{
+											"id": "tagId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the tag."
+										}
+									]
+								},
+								{
+									"id": "getTagByName",
+									"title": "Tags - Get by Name",
+									"description": "Find a tag by its name.",
+									"fields": [
+										{
+											"id": "tagName",
+											"title": "Tag Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name of the tag to find (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getTagByDescription",
+									"title": "Tags - Get by Description",
+									"description": "Find tags matching a description.",
+									"fields": [
+										{
+											"id": "tagDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for tags containing this description."
+										}
+									]
+								},
+								{
+									"id": "createTag",
+									"title": "Tags - Create",
+									"description": "Create a new tag in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the tag name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newTagName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the new tag."
+										},
+										{
+											"id": "newTagSlug",
+											"title": "Slug",
+											"type": "text",
+											"value": "",
+											"caption": "URL-friendly slug (auto-generated from name if empty)."
+										},
+										{
+											"id": "newTagColor",
+											"title": "Color",
+											"type": "text",
+											"variant": "color",
+											"value": "#9e9e9e",
+											"caption": "Pick a color for the tag. Default: grey."
+										},
+										{
+											"id": "newTagDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description for the tag (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteTag",
+									"title": "Tags - Delete",
+									"description": "Delete a tag from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteTagId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the tag to delete."
+										}
+									]
+								},
+								{
+									"id": "listRegions",
+									"title": "Regions - List",
+									"description": "List all regions with optional filters.",
+									"fields": [
+										{
+											"id": "regionNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by region name."
+										}
+									]
+								},
+								{
+									"id": "getRegionById",
+									"title": "Regions - Get by NetBox ID",
+									"description": "Get a single region by its NetBox ID.",
+									"fields": [
+										{
+											"id": "regionId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the region."
+										}
+									]
+								},
+								{
+									"id": "getRegionByName",
+									"title": "Regions - Get by Region Name",
+									"description": "Find regions by region name.",
+									"fields": [
+										{
+											"id": "regionName",
+											"title": "Region Name",
+											"type": "text",
+											"value": "",
+											"caption": "Region Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getRegionByDescription",
+									"title": "Regions - Get by Description",
+									"description": "Find regions matching a description.",
+									"fields": [
+										{
+											"id": "regionDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for regions containing this description."
+										}
+									]
+								},
+								{
+									"id": "createRegion",
+									"title": "Regions - Create",
+									"description": "Create a new region in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the region name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newRegionName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the new region."
+										},
+										{
+											"id": "newRegionSlug",
+											"title": "Slug",
+											"type": "text",
+											"value": "",
+											"caption": "URL-friendly slug (auto-generated from name if empty)."
+										},
+										{
+											"id": "newRegionParent",
+											"title": "Parent",
+											"type": "text",
+											"value": "",
+											"caption": "Parent region name or ID (optional)."
+										},
+										{
+											"id": "newRegionDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteRegion",
+									"title": "Regions - Delete",
+									"description": "Delete a region from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteRegionId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the region to delete."
+										}
+									]
+								},
+								{
+									"id": "listSiteGroups",
+									"title": "Site Groups - List",
+									"description": "List all site groups with optional filters.",
+									"fields": [
+										{
+											"id": "siteGroupNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by site group name."
+										}
+									]
+								},
+								{
+									"id": "getSiteGroupById",
+									"title": "Site Groups - Get by NetBox ID",
+									"description": "Get a single sitegroup by its NetBox ID.",
+									"fields": [
+										{
+											"id": "siteGroupId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the sitegroup."
+										}
+									]
+								},
+								{
+									"id": "getSiteGroupByName",
+									"title": "Site Groups - Get by Site Group Name",
+									"description": "Find site groups by site group name.",
+									"fields": [
+										{
+											"id": "siteGroupName",
+											"title": "Site Group Name",
+											"type": "text",
+											"value": "",
+											"caption": "Site Group Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getSiteGroupByDescription",
+									"title": "Site Groups - Get by Description",
+									"description": "Find site groups matching a description.",
+									"fields": [
+										{
+											"id": "siteGroupDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for site groups containing this description."
+										}
+									]
+								},
+								{
+									"id": "createSiteGroup",
+									"title": "Site Groups - Create",
+									"description": "Create a new sitegroup in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the sitegroup name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newSiteGroupName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the new site group."
+										},
+										{
+											"id": "newSiteGroupSlug",
+											"title": "Slug",
+											"type": "text",
+											"value": "",
+											"caption": "URL-friendly slug (auto-generated from name if empty)."
+										},
+										{
+											"id": "newSiteGroupParent",
+											"title": "Parent",
+											"type": "text",
+											"value": "",
+											"caption": "Parent site group name or ID (optional)."
+										},
+										{
+											"id": "newSiteGroupDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteSiteGroup",
+									"title": "Site Groups - Delete",
+									"description": "Delete a sitegroup from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteSiteGroupId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the sitegroup to delete."
+										}
+									]
+								},
+								{
+									"id": "listLocations",
+									"title": "Locations - List",
+									"description": "List all locations with optional filters.",
+									"fields": [
+										{
+											"id": "locationNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by location name."
+										},
+										{
+											"id": "locationSiteFilter",
+											"title": "Site",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by site name or slug."
+										}
+									]
+								},
+								{
+									"id": "getLocationById",
+									"title": "Locations - Get by NetBox ID",
+									"description": "Get a single location by its NetBox ID.",
+									"fields": [
+										{
+											"id": "locationId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the location."
+										}
+									]
+								},
+								{
+									"id": "getLocationByName",
+									"title": "Locations - Get by Location Name",
+									"description": "Find locations by location name.",
+									"fields": [
+										{
+											"id": "locationName",
+											"title": "Location Name",
+											"type": "text",
+											"value": "",
+											"caption": "Location Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getLocationByDescription",
+									"title": "Locations - Get by Description",
+									"description": "Find locations matching a description.",
+									"fields": [
+										{
+											"id": "locationDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for locations containing this description."
+										}
+									]
+								},
+								{
+									"id": "createLocation",
+									"title": "Locations - Create",
+									"description": "Create a new location in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the location name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newLocationName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the new location."
+										},
+										{
+											"id": "newLocationSlug",
+											"title": "Slug",
+											"type": "text",
+											"value": "",
+											"caption": "URL-friendly slug (auto-generated from name if empty)."
+										},
+										{
+											"id": "newLocationSite",
+											"title": "Site",
+											"type": "text",
+											"value": "",
+											"caption": "Site name or ID (required)."
+										},
+										{
+											"id": "newLocationParent",
+											"title": "Parent",
+											"type": "text",
+											"value": "",
+											"caption": "Parent location name or ID (optional)."
+										},
+										{
+											"id": "newLocationStatus",
+											"title": "Status",
+											"type": "select",
+											"value": "Active [active], Planned [planned], Staging [staging], Decommissioning [decommissioning], Retired [retired]",
+											"caption": "Status for the location."
+										},
+										{
+											"id": "newLocationDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteLocation",
+									"title": "Locations - Delete",
+									"description": "Delete a location from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteLocationId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the location to delete."
+										}
+									]
+								},
+								{
+									"id": "listDeviceRoles",
+									"title": "Device Roles - List",
+									"description": "List all device roles with optional filters.",
+									"fields": [
+										{
+											"id": "deviceRoleNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device role name."
+										}
+									]
+								},
+								{
+									"id": "getDeviceRoleById",
+									"title": "Device Roles - Get by NetBox ID",
+									"description": "Get a single devicerole by its NetBox ID.",
+									"fields": [
+										{
+											"id": "deviceRoleId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the devicerole."
+										}
+									]
+								},
+								{
+									"id": "getDeviceRoleByName",
+									"title": "Device Roles - Get by Device Role Name",
+									"description": "Find device roles by device role name.",
+									"fields": [
+										{
+											"id": "deviceRoleName",
+											"title": "Device Role Name",
+											"type": "text",
+											"value": "",
+											"caption": "Device Role Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getDeviceRoleByDescription",
+									"title": "Device Roles - Get by Description",
+									"description": "Find device roles matching a description.",
+									"fields": [
+										{
+											"id": "deviceRoleDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for device roles containing this description."
+										}
+									]
+								},
+								{
+									"id": "createDeviceRole",
+									"title": "Device Roles - Create",
+									"description": "Create a new devicerole in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the devicerole name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newDeviceRoleName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the new device role."
+										},
+										{
+											"id": "newDeviceRoleSlug",
+											"title": "Slug",
+											"type": "text",
+											"value": "",
+											"caption": "URL-friendly slug (auto-generated from name if empty)."
+										},
+										{
+											"id": "newDeviceRoleColor",
+											"title": "Color",
+											"type": "text",
+											"variant": "color",
+											"value": "#9e9e9e",
+											"caption": "Pick a color for the device role."
+										},
+										{
+											"id": "newDeviceRoleVmRole",
+											"title": "VM Role",
+											"type": "checkbox",
+											"value": false,
+											"caption": "Enable if this role can be assigned to virtual machines."
+										},
+										{
+											"id": "newDeviceRoleDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteDeviceRole",
+									"title": "Device Roles - Delete",
+									"description": "Delete a devicerole from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteDeviceRoleId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the devicerole to delete."
+										}
+									]
+								},
+								{
+									"id": "listRackRoles",
+									"title": "Rack Roles - List",
+									"description": "List all rack roles with optional filters.",
+									"fields": [
+										{
+											"id": "rackRoleNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by rack role name."
+										}
+									]
+								},
+								{
+									"id": "getRackRoleById",
+									"title": "Rack Roles - Get by NetBox ID",
+									"description": "Get a single rackrole by its NetBox ID.",
+									"fields": [
+										{
+											"id": "rackRoleId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the rackrole."
+										}
+									]
+								},
+								{
+									"id": "getRackRoleByName",
+									"title": "Rack Roles - Get by Rack Role Name",
+									"description": "Find rack roles by rack role name.",
+									"fields": [
+										{
+											"id": "rackRoleName",
+											"title": "Rack Role Name",
+											"type": "text",
+											"value": "",
+											"caption": "Rack Role Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getRackRoleByDescription",
+									"title": "Rack Roles - Get by Description",
+									"description": "Find rack roles matching a description.",
+									"fields": [
+										{
+											"id": "rackRoleDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for rack roles containing this description."
+										}
+									]
+								},
+								{
+									"id": "createRackRole",
+									"title": "Rack Roles - Create",
+									"description": "Create a new rackrole in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the rackrole name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newRackRoleName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the new rack role."
+										},
+										{
+											"id": "newRackRoleSlug",
+											"title": "Slug",
+											"type": "text",
+											"value": "",
+											"caption": "URL-friendly slug (auto-generated from name if empty)."
+										},
+										{
+											"id": "newRackRoleColor",
+											"title": "Color",
+											"type": "text",
+											"variant": "color",
+											"value": "#9e9e9e",
+											"caption": "Pick a color for the rack role."
+										},
+										{
+											"id": "newRackRoleDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteRackRole",
+									"title": "Rack Roles - Delete",
+									"description": "Delete a rackrole from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteRackRoleId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the rackrole to delete."
+										}
+									]
+								},
+								{
+									"id": "listCables",
+									"title": "Cables - List",
+									"description": "List all cables with optional filters.",
+									"fields": [
+										{
+											"id": "cableSiteFilter",
+											"title": "Site",
+											"type": "text",
+											"value": "",
+											"caption": "Filter cables by site name."
+										},
+										{
+											"id": "cableDeviceFilter",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Filter cables by device name."
+										}
+									]
+								},
+								{
+									"id": "getCableById",
+									"title": "Cables - Get by NetBox ID",
+									"description": "Get a single cable by its NetBox ID.",
+									"fields": [
+										{
+											"id": "cableId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the cable."
+										}
+									]
+								},
+								{
+									"id": "createCable",
+									"title": "Cables - Create",
+									"description": "Create a new cable in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the cable name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newCableDeviceA",
+											"title": "Device A",
+											"type": "text",
+											"value": "",
+											"caption": "Name or ID of the first device."
+										},
+										{
+											"id": "newCableInterfaceA",
+											"title": "Interface A",
+											"type": "text",
+											"value": "",
+											"caption": "Interface name on Device A."
+										},
+										{
+											"id": "newCableDeviceB",
+											"title": "Device B",
+											"type": "text",
+											"value": "",
+											"caption": "Name or ID of the second device."
+										},
+										{
+											"id": "newCableInterfaceB",
+											"title": "Interface B",
+											"type": "text",
+											"value": "",
+											"caption": "Interface name on Device B."
+										},
+										{
+											"id": "newCableType",
+											"title": "Type",
+											"type": "select",
+											"value": "CAT3 [cat3], CAT5 [cat5], CAT5e [cat5e], CAT6 [cat6], CAT6a [cat6a], CAT7 [cat7], CAT7a [cat7a], CAT8 [cat8], DAC (Active) [dac-active], DAC (Passive) [dac-passive], Coaxial [coaxial], Single Mode [smf], Multi-Mode OM1 [mmf-om1], Multi-Mode OM2 [mmf-om2], Multi-Mode OM3 [mmf-om3], Multi-Mode OM4 [mmf-om4], Multi-Mode OM5 [mmf-om5], Power [power]",
+											"caption": "Cable type."
+										},
+										{
+											"id": "newCableStatus",
+											"title": "Status",
+											"type": "select",
+											"value": "Connected [connected], Planned [planned], Decommissioning [decommissioning]",
+											"caption": "Cable status."
+										},
+										{
+											"id": "newCableLabel",
+											"title": "Label",
+											"type": "text",
+											"value": "",
+											"caption": "Cable label (optional)."
+										},
+										{
+											"id": "newCableColor",
+											"title": "Color",
+											"type": "text",
+											"variant": "color",
+											"value": "#9e9e9e",
+											"caption": "Cable color (optional)."
+										},
+										{
+											"id": "newCableLength",
+											"title": "Length",
+											"type": "text",
+											"value": "",
+											"caption": "Cable length (optional)."
+										},
+										{
+											"id": "newCableLengthUnit",
+											"title": "Length Unit",
+											"type": "select",
+											"value": "Meters [m], Centimeters [cm], Feet [ft], Inches [in]",
+											"caption": "Unit for cable length."
+										}
+									]
+								},
+								{
+									"id": "deleteCable",
+									"title": "Cables - Delete",
+									"description": "Delete a cable from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteCableId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the cable to delete."
+										}
+									]
+								},
+								{
+									"id": "listInventoryItems",
+									"title": "Inventory Items - List",
+									"description": "List all inventory items with optional filters.",
+									"fields": [
+										{
+											"id": "inventoryItemDeviceFilter",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device name."
+										},
+										{
+											"id": "inventoryItemNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by item name."
+										}
+									]
+								},
+								{
+									"id": "getInventoryItemById",
+									"title": "Inventory Items - Get by NetBox ID",
+									"description": "Get a single inventoryitem by its NetBox ID.",
+									"fields": [
+										{
+											"id": "inventoryItemId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the inventoryitem."
+										}
+									]
+								},
+								{
+									"id": "getInventoryItemByName",
+									"title": "Inventory Items - Get by Item Name",
+									"description": "Find inventory items by item name.",
+									"fields": [
+										{
+											"id": "inventoryItemName",
+											"title": "Item Name",
+											"type": "text",
+											"value": "",
+											"caption": "Item Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getInventoryItemByDescription",
+									"title": "Inventory Items - Get by Description",
+									"description": "Find inventory items matching a description.",
+									"fields": [
+										{
+											"id": "inventoryItemDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for inventory items containing this description."
+										}
+									]
+								},
+								{
+									"id": "createInventoryItem",
+									"title": "Inventory Items - Create",
+									"description": "Create a new inventoryitem in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the inventoryitem name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newInventoryItemDevice",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Device name or ID (required)."
+										},
+										{
+											"id": "newInventoryItemName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the inventory item."
+										},
+										{
+											"id": "newInventoryItemRole",
+											"title": "Role",
+											"type": "text",
+											"value": "",
+											"caption": "Inventory item role name or ID (optional)."
+										},
+										{
+											"id": "newInventoryItemManufacturer",
+											"title": "Manufacturer",
+											"type": "text",
+											"value": "",
+											"caption": "Manufacturer name or ID (optional)."
+										},
+										{
+											"id": "newInventoryItemPartId",
+											"title": "Part ID",
+											"type": "text",
+											"value": "",
+											"caption": "Part ID (optional)."
+										},
+										{
+											"id": "newInventoryItemSerial",
+											"title": "Serial",
+											"type": "text",
+											"value": "",
+											"caption": "Serial number (optional)."
+										},
+										{
+											"id": "newInventoryItemDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteInventoryItem",
+									"title": "Inventory Items - Delete",
+									"description": "Delete a inventoryitem from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteInventoryItemId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the inventoryitem to delete."
+										}
+									]
+								},
+								{
+									"id": "listConsolePorts",
+									"title": "Console Ports - List",
+									"description": "List all console ports with optional filters.",
+									"fields": [
+										{
+											"id": "consolePortDeviceFilter",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device name."
+										}
+									]
+								},
+								{
+									"id": "getConsolePortById",
+									"title": "Console Ports - Get by NetBox ID",
+									"description": "Get a single consoleport by its NetBox ID.",
+									"fields": [
+										{
+											"id": "consolePortId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the consoleport."
+										}
+									]
+								},
+								{
+									"id": "getConsolePortByName",
+									"title": "Console Ports - Get by Port Name",
+									"description": "Find console ports by port name.",
+									"fields": [
+										{
+											"id": "consolePortName",
+											"title": "Port Name",
+											"type": "text",
+											"value": "",
+											"caption": "Port Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "createConsolePort",
+									"title": "Console Ports - Create",
+									"description": "Create a new consoleport in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the consoleport name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newConsolePortDevice",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Device name or ID (required)."
+										},
+										{
+											"id": "newConsolePortName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the console port."
+										},
+										{
+											"id": "newConsolePortType",
+											"title": "Type",
+											"type": "select",
+											"value": "DE-9 [de-9], DB-25 [db-25], RJ-11 [rj-11], RJ-12 [rj-12], RJ-45 [rj-45], Mini-DIN 8 [mini-din-8], USB-A [usb-a], USB-B [usb-b], USB-C [usb-c], USB Mini-A [usb-mini-a], USB Mini-B [usb-mini-b], USB Micro-A [usb-micro-a], USB Micro-B [usb-micro-b], USB Micro-AB [usb-micro-ab], Other [other]",
+											"caption": "Port type."
+										},
+										{
+											"id": "newConsolePortSpeed",
+											"title": "Speed",
+											"type": "select",
+											"value": "1200 bps [1200], 2400 bps [2400], 4800 bps [4800], 9600 bps [9600], 19200 bps [19200], 38400 bps [38400], 57600 bps [57600], 115200 bps [115200]",
+											"caption": "Port speed."
+										},
+										{
+											"id": "newConsolePortDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteConsolePort",
+									"title": "Console Ports - Delete",
+									"description": "Delete a consoleport from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteConsolePortId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the consoleport to delete."
+										}
+									]
+								},
+								{
+									"id": "listConsoleServerPorts",
+									"title": "Console Server Ports - List",
+									"description": "List all console server ports with optional filters.",
+									"fields": [
+										{
+											"id": "consoleServerPortDeviceFilter",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device name."
+										}
+									]
+								},
+								{
+									"id": "getConsoleServerPortById",
+									"title": "Console Server Ports - Get by NetBox ID",
+									"description": "Get a single consoleserverport by its NetBox ID.",
+									"fields": [
+										{
+											"id": "consoleServerPortId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the consoleserverport."
+										}
+									]
+								},
+								{
+									"id": "getConsoleServerPortByName",
+									"title": "Console Server Ports - Get by Port Name",
+									"description": "Find console server ports by port name.",
+									"fields": [
+										{
+											"id": "consoleServerPortName",
+											"title": "Port Name",
+											"type": "text",
+											"value": "",
+											"caption": "Port Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "createConsoleServerPort",
+									"title": "Console Server Ports - Create",
+									"description": "Create a new consoleserverport in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the consoleserverport name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newConsoleServerPortDevice",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Device name or ID (required)."
+										},
+										{
+											"id": "newConsoleServerPortName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the console server port."
+										},
+										{
+											"id": "newConsoleServerPortType",
+											"title": "Type",
+											"type": "select",
+											"value": "DE-9 [de-9], DB-25 [db-25], RJ-11 [rj-11], RJ-12 [rj-12], RJ-45 [rj-45], Mini-DIN 8 [mini-din-8], USB-A [usb-a], USB-B [usb-b], USB-C [usb-c], USB Mini-A [usb-mini-a], USB Mini-B [usb-mini-b], USB Micro-A [usb-micro-a], USB Micro-B [usb-micro-b], USB Micro-AB [usb-micro-ab], Other [other]",
+											"caption": "Port type."
+										},
+										{
+											"id": "newConsoleServerPortSpeed",
+											"title": "Speed",
+											"type": "select",
+											"value": "1200 bps [1200], 2400 bps [2400], 4800 bps [4800], 9600 bps [9600], 19200 bps [19200], 38400 bps [38400], 57600 bps [57600], 115200 bps [115200]",
+											"caption": "Port speed."
+										},
+										{
+											"id": "newConsoleServerPortDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteConsoleServerPort",
+									"title": "Console Server Ports - Delete",
+									"description": "Delete a consoleserverport from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteConsoleServerPortId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the consoleserverport to delete."
+										}
+									]
+								},
+								{
+									"id": "listPowerPorts",
+									"title": "Power Ports - List",
+									"description": "List all power ports with optional filters.",
+									"fields": [
+										{
+											"id": "powerPortDeviceFilter",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device name."
+										}
+									]
+								},
+								{
+									"id": "getPowerPortById",
+									"title": "Power Ports - Get by NetBox ID",
+									"description": "Get a single powerport by its NetBox ID.",
+									"fields": [
+										{
+											"id": "powerPortId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the powerport."
+										}
+									]
+								},
+								{
+									"id": "getPowerPortByName",
+									"title": "Power Ports - Get by Port Name",
+									"description": "Find power ports by port name.",
+									"fields": [
+										{
+											"id": "powerPortName",
+											"title": "Port Name",
+											"type": "text",
+											"value": "",
+											"caption": "Port Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "createPowerPort",
+									"title": "Power Ports - Create",
+									"description": "Create a new powerport in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the powerport name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newPowerPortDevice",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Device name or ID (required)."
+										},
+										{
+											"id": "newPowerPortName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the power port."
+										},
+										{
+											"id": "newPowerPortType",
+											"title": "Type",
+											"type": "select",
+											"value": "IEC 60320 C6 [iec-60320-c6], IEC 60320 C8 [iec-60320-c8], IEC 60320 C14 [iec-60320-c14], IEC 60320 C16 [iec-60320-c16], IEC 60320 C20 [iec-60320-c20], IEC 60309 (P+N+E) [iec-60309-p-n-e-4h], IEC 60309 (P+N+E) 6h [iec-60309-p-n-e-6h], IEC 60309 (P+N+E) 9h [iec-60309-p-n-e-9h], NEMA 1-15P [nema-1-15p], NEMA 5-15P [nema-5-15p], NEMA 5-20P [nema-5-20p], NEMA 5-30P [nema-5-30p], NEMA 5-50P [nema-5-50p], NEMA 6-15P [nema-6-15p], NEMA 6-20P [nema-6-20p], NEMA 6-30P [nema-6-30p], NEMA 6-50P [nema-6-50p], NEMA 10-30P [nema-10-30p], NEMA 10-50P [nema-10-50p], NEMA 14-20P [nema-14-20p], NEMA 14-30P [nema-14-30p], NEMA 14-50P [nema-14-50p], NEMA 14-60P [nema-14-60p], NEMA 15-15P [nema-15-15p], NEMA 15-20P [nema-15-20p], NEMA 15-30P [nema-15-30p], NEMA 15-50P [nema-15-50p], NEMA 15-60P [nema-15-60p], Other [other]",
+											"caption": "Power port type."
+										},
+										{
+											"id": "newPowerPortMaxDraw",
+											"title": "Maximum Draw (W)",
+											"type": "text",
+											"value": "",
+											"caption": "Maximum power draw in watts (optional)."
+										},
+										{
+											"id": "newPowerPortAllocatedDraw",
+											"title": "Allocated Draw (W)",
+											"type": "text",
+											"value": "",
+											"caption": "Allocated power draw in watts (optional)."
+										},
+										{
+											"id": "newPowerPortDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deletePowerPort",
+									"title": "Power Ports - Delete",
+									"description": "Delete a powerport from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deletePowerPortId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the powerport to delete."
+										}
+									]
+								},
+								{
+									"id": "listPowerOutlets",
+									"title": "Power Outlets - List",
+									"description": "List all power outlets with optional filters.",
+									"fields": [
+										{
+											"id": "powerOutletDeviceFilter",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device name."
+										}
+									]
+								},
+								{
+									"id": "getPowerOutletById",
+									"title": "Power Outlets - Get by NetBox ID",
+									"description": "Get a single poweroutlet by its NetBox ID.",
+									"fields": [
+										{
+											"id": "powerOutletId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the poweroutlet."
+										}
+									]
+								},
+								{
+									"id": "getPowerOutletByName",
+									"title": "Power Outlets - Get by Outlet Name",
+									"description": "Find power outlets by outlet name.",
+									"fields": [
+										{
+											"id": "powerOutletName",
+											"title": "Outlet Name",
+											"type": "text",
+											"value": "",
+											"caption": "Outlet Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "createPowerOutlet",
+									"title": "Power Outlets - Create",
+									"description": "Create a new poweroutlet in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the poweroutlet name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newPowerOutletDevice",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Device name or ID (required)."
+										},
+										{
+											"id": "newPowerOutletName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the power outlet."
+										},
+										{
+											"id": "newPowerOutletType",
+											"title": "Type",
+											"type": "select",
+											"value": "IEC 60320 C5 [iec-60320-c5], IEC 60320 C7 [iec-60320-c7], IEC 60320 C13 [iec-60320-c13], IEC 60320 C15 [iec-60320-c15], IEC 60320 C19 [iec-60320-c19], NEMA 1-15R [nema-1-15r], NEMA 5-15R [nema-5-15r], NEMA 5-20R [nema-5-20r], NEMA 5-30R [nema-5-30r], NEMA 5-50R [nema-5-50r], NEMA 6-15R [nema-6-15r], NEMA 6-20R [nema-6-20r], NEMA 6-30R [nema-6-30r], NEMA 6-50R [nema-6-50r], Other [other]",
+											"caption": "Power outlet type."
+										},
+										{
+											"id": "newPowerOutletDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deletePowerOutlet",
+									"title": "Power Outlets - Delete",
+									"description": "Delete a poweroutlet from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deletePowerOutletId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the poweroutlet to delete."
+										}
+									]
+								},
+								{
+									"id": "listPowerPanels",
+									"title": "Power Panels - List",
+									"description": "List all power panels with optional filters.",
+									"fields": [
+										{
+											"id": "powerPanelNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by power panel name."
+										},
+										{
+											"id": "powerPanelSiteFilter",
+											"title": "Site",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by site name."
+										}
+									]
+								},
+								{
+									"id": "getPowerPanelById",
+									"title": "Power Panels - Get by NetBox ID",
+									"description": "Get a single powerpanel by its NetBox ID.",
+									"fields": [
+										{
+											"id": "powerPanelId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the powerpanel."
+										}
+									]
+								},
+								{
+									"id": "getPowerPanelByName",
+									"title": "Power Panels - Get by Panel Name",
+									"description": "Find power panels by panel name.",
+									"fields": [
+										{
+											"id": "powerPanelName",
+											"title": "Panel Name",
+											"type": "text",
+											"value": "",
+											"caption": "Panel Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getPowerPanelByDescription",
+									"title": "Power Panels - Get by Description",
+									"description": "Find power panels matching a description.",
+									"fields": [
+										{
+											"id": "powerPanelDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for power panels containing this description."
+										}
+									]
+								},
+								{
+									"id": "createPowerPanel",
+									"title": "Power Panels - Create",
+									"description": "Create a new powerpanel in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the powerpanel name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newPowerPanelName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the power panel."
+										},
+										{
+											"id": "newPowerPanelSite",
+											"title": "Site",
+											"type": "text",
+											"value": "",
+											"caption": "Site name or ID (required)."
+										},
+										{
+											"id": "newPowerPanelLocation",
+											"title": "Location",
+											"type": "text",
+											"value": "",
+											"caption": "Location name or ID (optional)."
+										},
+										{
+											"id": "newPowerPanelDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deletePowerPanel",
+									"title": "Power Panels - Delete",
+									"description": "Delete a powerpanel from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deletePowerPanelId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the powerpanel to delete."
+										}
+									]
+								},
+								{
+									"id": "listPowerFeeds",
+									"title": "Power Feeds - List",
+									"description": "List all power feeds with optional filters.",
+									"fields": [
+										{
+											"id": "powerFeedNameFilter",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by power feed name."
+										}
+									]
+								},
+								{
+									"id": "getPowerFeedById",
+									"title": "Power Feeds - Get by NetBox ID",
+									"description": "Get a single powerfeed by its NetBox ID.",
+									"fields": [
+										{
+											"id": "powerFeedId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the powerfeed."
+										}
+									]
+								},
+								{
+									"id": "getPowerFeedByName",
+									"title": "Power Feeds - Get by Feed Name",
+									"description": "Find power feeds by feed name.",
+									"fields": [
+										{
+											"id": "powerFeedName",
+											"title": "Feed Name",
+											"type": "text",
+											"value": "",
+											"caption": "Feed Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "createPowerFeed",
+									"title": "Power Feeds - Create",
+									"description": "Create a new powerfeed in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the powerfeed name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newPowerFeedPowerPanel",
+											"title": "Power Panel",
+											"type": "text",
+											"value": "",
+											"caption": "Power panel name or ID (required)."
+										},
+										{
+											"id": "newPowerFeedName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the power feed."
+										},
+										{
+											"id": "newPowerFeedRack",
+											"title": "Rack",
+											"type": "text",
+											"value": "",
+											"caption": "Rack name or ID (optional)."
+										},
+										{
+											"id": "newPowerFeedStatus",
+											"title": "Status",
+											"type": "select",
+											"value": "Active [active], Planned [planned], Offline [offline], Failed [failed]",
+											"caption": "Power feed status."
+										},
+										{
+											"id": "newPowerFeedType",
+											"title": "Type",
+											"type": "select",
+											"value": "Primary [primary], Redundant [redundant]",
+											"caption": "Power feed type."
+										},
+										{
+											"id": "newPowerFeedVoltage",
+											"title": "Voltage",
+											"type": "text",
+											"value": "",
+											"caption": "Voltage (optional)."
+										},
+										{
+											"id": "newPowerFeedAmperage",
+											"title": "Amperage",
+											"type": "text",
+											"value": "",
+											"caption": "Amperage (optional)."
+										}
+									]
+								},
+								{
+									"id": "deletePowerFeed",
+									"title": "Power Feeds - Delete",
+									"description": "Delete a powerfeed from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deletePowerFeedId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the powerfeed to delete."
+										}
+									]
+								},
+								{
+									"id": "listFrontPorts",
+									"title": "Front Ports - List",
+									"description": "List all front ports with optional filters.",
+									"fields": [
+										{
+											"id": "frontPortDeviceFilter",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device name."
+										}
+									]
+								},
+								{
+									"id": "getFrontPortById",
+									"title": "Front Ports - Get by NetBox ID",
+									"description": "Get a single frontport by its NetBox ID.",
+									"fields": [
+										{
+											"id": "frontPortId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the frontport."
+										}
+									]
+								},
+								{
+									"id": "getFrontPortByName",
+									"title": "Front Ports - Get by Port Name",
+									"description": "Find front ports by port name.",
+									"fields": [
+										{
+											"id": "frontPortName",
+											"title": "Port Name",
+											"type": "text",
+											"value": "",
+											"caption": "Port Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "createFrontPort",
+									"title": "Front Ports - Create",
+									"description": "Create a new frontport in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the frontport name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newFrontPortDevice",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Device name or ID (required)."
+										},
+										{
+											"id": "newFrontPortName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the front port."
+										},
+										{
+											"id": "newFrontPortType",
+											"title": "Type",
+											"type": "select",
+											"value": "8P8C [8p8c], 8P6C [8p6c], 8P4C [8p4c], 8P2C [8p2c], 6P6C [6p6c], 6P4C [6p4c], 6P2C [6p2c], 4P4C [4p4c], 4P2C [4p2c], GG45 [gg45], TERA 4P [tera-4p], TERA 2P [tera-2p], TERA 1P [tera-1p], 110 Punch [110-punch], BNC [bnc], F Type [f], N Type [n], MRJ21 [mrj21], FC [fc], LC [lc], LC/PC [lc-pc], LC/UPC [lc-upc], LC/APC [lc-apc], LSH [lsh], LSH/PC [lsh-pc], LSH/UPC [lsh-upc], LSH/APC [lsh-apc], MPO [mpo], MTRJ [mtrj], SC [sc], SC/PC [sc-pc], SC/UPC [sc-upc], SC/APC [sc-apc], ST [st], CS [cs], SN [sn], SMA 905 [sma-905], SMA 906 [sma-906], Splice [splice], Other [other]",
+											"caption": "Front port type."
+										},
+										{
+											"id": "newFrontPortRearPort",
+											"title": "Rear Port",
+											"type": "text",
+											"value": "",
+											"caption": "Rear port name or ID (required)."
+										},
+										{
+											"id": "newFrontPortRearPortPosition",
+											"title": "Rear Port Position",
+											"type": "text",
+											"value": "",
+											"caption": "Position on rear port (default: 1)."
+										},
+										{
+											"id": "newFrontPortDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteFrontPort",
+									"title": "Front Ports - Delete",
+									"description": "Delete a frontport from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteFrontPortId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the frontport to delete."
+										}
+									]
+								},
+								{
+									"id": "listRearPorts",
+									"title": "Rear Ports - List",
+									"description": "List all rear ports with optional filters.",
+									"fields": [
+										{
+											"id": "rearPortDeviceFilter",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device name."
+										}
+									]
+								},
+								{
+									"id": "getRearPortById",
+									"title": "Rear Ports - Get by NetBox ID",
+									"description": "Get a single rearport by its NetBox ID.",
+									"fields": [
+										{
+											"id": "rearPortId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the rearport."
+										}
+									]
+								},
+								{
+									"id": "getRearPortByName",
+									"title": "Rear Ports - Get by Port Name",
+									"description": "Find rear ports by port name.",
+									"fields": [
+										{
+											"id": "rearPortName",
+											"title": "Port Name",
+											"type": "text",
+											"value": "",
+											"caption": "Port Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "createRearPort",
+									"title": "Rear Ports - Create",
+									"description": "Create a new rearport in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the rearport name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newRearPortDevice",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Device name or ID (required)."
+										},
+										{
+											"id": "newRearPortName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the rear port."
+										},
+										{
+											"id": "newRearPortType",
+											"title": "Type",
+											"type": "select",
+											"value": "8P8C [8p8c], 8P6C [8p6c], 8P4C [8p4c], 8P2C [8p2c], 6P6C [6p6c], 6P4C [6p4c], 6P2C [6p2c], 4P4C [4p4c], 4P2C [4p2c], GG45 [gg45], TERA 4P [tera-4p], TERA 2P [tera-2p], TERA 1P [tera-1p], 110 Punch [110-punch], BNC [bnc], F Type [f], N Type [n], MRJ21 [mrj21], FC [fc], LC [lc], LC/PC [lc-pc], LC/UPC [lc-upc], LC/APC [lc-apc], LSH [lsh], LSH/PC [lsh-pc], LSH/UPC [lsh-upc], LSH/APC [lsh-apc], MPO [mpo], MTRJ [mtrj], SC [sc], SC/PC [sc-pc], SC/UPC [sc-upc], SC/APC [sc-apc], ST [st], CS [cs], SN [sn], SMA 905 [sma-905], SMA 906 [sma-906], Splice [splice], Other [other]",
+											"caption": "Rear port type."
+										},
+										{
+											"id": "newRearPortPositions",
+											"title": "Positions",
+											"type": "text",
+											"value": "",
+											"caption": "Number of positions (default: 1)."
+										},
+										{
+											"id": "newRearPortDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteRearPort",
+									"title": "Rear Ports - Delete",
+									"description": "Delete a rearport from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteRearPortId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the rearport to delete."
+										}
+									]
+								},
+								{
+									"id": "listDeviceBays",
+									"title": "Device Bays - List",
+									"description": "List all device bays with optional filters.",
+									"fields": [
+										{
+											"id": "deviceBayDeviceFilter",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device name."
+										}
+									]
+								},
+								{
+									"id": "getDeviceBayById",
+									"title": "Device Bays - Get by NetBox ID",
+									"description": "Get a single devicebay by its NetBox ID.",
+									"fields": [
+										{
+											"id": "deviceBayId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the devicebay."
+										}
+									]
+								},
+								{
+									"id": "getDeviceBayByName",
+									"title": "Device Bays - Get by Bay Name",
+									"description": "Find device bays by bay name.",
+									"fields": [
+										{
+											"id": "deviceBayName",
+											"title": "Bay Name",
+											"type": "text",
+											"value": "",
+											"caption": "Bay Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "createDeviceBay",
+									"title": "Device Bays - Create",
+									"description": "Create a new devicebay in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the devicebay name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newDeviceBayDevice",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Device name or ID (required)."
+										},
+										{
+											"id": "newDeviceBayName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the device bay."
+										},
+										{
+											"id": "newDeviceBayDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteDeviceBay",
+									"title": "Device Bays - Delete",
+									"description": "Delete a devicebay from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteDeviceBayId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the devicebay to delete."
+										}
+									]
+								},
+								{
+									"id": "listModuleTypes",
+									"title": "Module Types - List",
+									"description": "List all module types with optional filters.",
+									"fields": [
+										{
+											"id": "moduleTypeManufacturerFilter",
+											"title": "Manufacturer",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by manufacturer name."
+										}
+									]
+								},
+								{
+									"id": "getModuleTypeById",
+									"title": "Module Types - Get by NetBox ID",
+									"description": "Get a single moduletype by its NetBox ID.",
+									"fields": [
+										{
+											"id": "moduleTypeId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the moduletype."
+										}
+									]
+								},
+								{
+									"id": "getModuleTypeByModel",
+									"title": "Module Types - Get by Model",
+									"description": "Find module types by model.",
+									"fields": [
+										{
+											"id": "moduleTypeModel",
+											"title": "Model",
+											"type": "text",
+											"value": "",
+											"caption": "Model to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "getModuleTypeByDescription",
+									"title": "Module Types - Get by Description",
+									"description": "Find module types matching a description.",
+									"fields": [
+										{
+											"id": "moduleTypeDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Search for module types containing this description."
+										}
+									]
+								},
+								{
+									"id": "createModuleType",
+									"title": "Module Types - Create",
+									"description": "Create a new moduletype in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the moduletype name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newModuleTypeManufacturer",
+											"title": "Manufacturer",
+											"type": "text",
+											"value": "",
+											"caption": "Manufacturer name or ID (required)."
+										},
+										{
+											"id": "newModuleTypeModel",
+											"title": "Model",
+											"type": "text",
+											"value": "",
+											"caption": "Model name for the module type."
+										},
+										{
+											"id": "newModuleTypeDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteModuleType",
+									"title": "Module Types - Delete",
+									"description": "Delete a moduletype from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteModuleTypeId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the moduletype to delete."
+										}
+									]
+								},
+								{
+									"id": "listModules",
+									"title": "Modules - List",
+									"description": "List all modules with optional filters.",
+									"fields": [
+										{
+											"id": "moduleDeviceFilter",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device name."
+										}
+									]
+								},
+								{
+									"id": "getModuleById",
+									"title": "Modules - Get by NetBox ID",
+									"description": "Get a single module by its NetBox ID.",
+									"fields": [
+										{
+											"id": "moduleId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the module."
+										}
+									]
+								},
+								{
+									"id": "createModule",
+									"title": "Modules - Create",
+									"description": "Create a new module in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the module name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newModuleDevice",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Device name or ID (required)."
+										},
+										{
+											"id": "newModuleModuleBay",
+											"title": "Module Bay",
+											"type": "text",
+											"value": "",
+											"caption": "Module bay name or ID (required)."
+										},
+										{
+											"id": "newModuleModuleType",
+											"title": "Module Type",
+											"type": "text",
+											"value": "",
+											"caption": "Module type model or ID (required)."
+										},
+										{
+											"id": "newModuleSerial",
+											"title": "Serial",
+											"type": "text",
+											"value": "",
+											"caption": "Serial number (optional)."
+										},
+										{
+											"id": "newModuleStatus",
+											"title": "Status",
+											"type": "select",
+											"value": "Active [active], Planned [planned], Staged [staged], Failed [failed], Decommissioning [decommissioning], Offline [offline]",
+											"caption": "Module status."
+										}
+									]
+								},
+								{
+									"id": "deleteModule",
+									"title": "Modules - Delete",
+									"description": "Delete a module from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteModuleId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the module to delete."
+										}
+									]
+								},
+								{
+									"id": "listModuleBays",
+									"title": "Module Bays - List",
+									"description": "List all module bays with optional filters.",
+									"fields": [
+										{
+											"id": "moduleBayDeviceFilter",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Filter by device name."
+										}
+									]
+								},
+								{
+									"id": "getModuleBayById",
+									"title": "Module Bays - Get by NetBox ID",
+									"description": "Get a single modulebay by its NetBox ID.",
+									"fields": [
+										{
+											"id": "moduleBayId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the modulebay."
+										}
+									]
+								},
+								{
+									"id": "getModuleBayByName",
+									"title": "Module Bays - Get by Bay Name",
+									"description": "Find module bays by bay name.",
+									"fields": [
+										{
+											"id": "moduleBayName",
+											"title": "Bay Name",
+											"type": "text",
+											"value": "",
+											"caption": "Bay Name to search for (partial match)."
+										}
+									]
+								},
+								{
+									"id": "createModuleBay",
+									"title": "Module Bays - Create",
+									"description": "Create a new modulebay in NetBox.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the modulebay name comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the value in previous job data (e.g., result.name)."
+										},
+										{
+											"id": "newModuleBayDevice",
+											"title": "Device",
+											"type": "text",
+											"value": "",
+											"caption": "Device name or ID (required)."
+										},
+										{
+											"id": "newModuleBayName",
+											"title": "Name",
+											"type": "text",
+											"value": "",
+											"caption": "Name for the module bay."
+										},
+										{
+											"id": "newModuleBayPosition",
+											"title": "Position",
+											"type": "text",
+											"value": "",
+											"caption": "Position identifier (optional)."
+										},
+										{
+											"id": "newModuleBayDescription",
+											"title": "Description",
+											"type": "text",
+											"value": "",
+											"caption": "Description (optional)."
+										}
+									]
+								},
+								{
+									"id": "deleteModuleBay",
+									"title": "Module Bays - Delete",
+									"description": "Delete a modulebay from NetBox by its NetBox ID.",
+									"fields": [
+										{
+											"id": "source",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [field], From Previous Job [input]",
+											"caption": "Choose where the NetBox ID comes from."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-separated path to the ID in previous job data (e.g., result.id)."
+										},
+										{
+											"id": "deleteModuleBayId",
+											"title": "NetBox ID",
+											"type": "text",
+											"variant": "number",
+											"value": 0,
+											"caption": "The NetBox ID of the modulebay to delete."
+										}
+									]
+								}
+							]
+						}
+					}
+				],
+				"notes": "",
+				"icon": "dcim",
+				"uid": "",
+				"gid": "",
+				"kill": "none",
+				"runner": false,
+				"script": ""
+			}
+		}
+	]
+}

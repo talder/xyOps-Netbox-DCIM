@@ -26,7 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [2.0.0] — 2026-02-20
+## [1.2.0] — 2026-02-20
 
 ### Added
 - Expanded to **70 granular tools** across 12 categories (+46 new tools)

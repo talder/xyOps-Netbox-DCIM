@@ -242,8 +242,7 @@ function Format-TagColorLink {
   param([string]$Hex)
   if (-not $Hex -or $Hex -eq '-') { return '-' }
   $hex = $Hex.ToLower()
-  $name = Resolve-NBColorName $hex
-  return "<a href=`"https://www.color-hex.com/color/$hex`" target=`"_blank`">$name</a>"
+  return "<span style=`"display:inline-block;width:50px;height:16px;background-color:#$hex;border:1px solid rgba(0,0,0,0.15);border-radius:3px;vertical-align:middle;`"></span>"
 }
 
 function ConvertTo-HtmlSafe {
@@ -2220,10 +2219,10 @@ function Invoke-ListTags {
     $safeName = ConvertTo-HtmlSafe (Get-SafeProperty $item 'name')
     $safeSlug = ConvertTo-HtmlSafe (Get-SafeProperty $item 'slug')
     $safeDesc = ConvertTo-HtmlSafe (Get-SafeProperty $item 'description')
-    $htmlRows += "<tr><td>$($item.id)</td><td>$safeName</td><td>$safeSlug</td><td>$colorLink</td><td>$safeDesc</td></tr>"
+    $htmlRows += "<tr><td style=`"padding:8px 12px;`">$($item.id)</td><td style=`"padding:8px 12px;`">$safeName</td><td style=`"padding:8px 12px;`">$safeSlug</td><td style=`"padding:8px 12px;`">$colorLink</td><td style=`"padding:8px 12px;`">$safeDesc</td></tr>"
     $exportRows += ,@($item.id, (Get-SafeProperty $item 'name'), (Get-SafeProperty $item 'slug'), $colorText, (Get-SafeProperty $item 'description'))
   }
-  $htmlContent = "<div class=`"markdown-body`"><table><tr><th>ID</th><th>Name</th><th>Slug</th><th>Color</th><th>Description</th></tr>$htmlRows</table></div>"
+  $htmlContent = "<div class=`"markdown-body`"><table style=`"width:100%;border-collapse:collapse;`"><tr><th style=`"padding:8px 12px;`">ID</th><th style=`"padding:8px 12px;`">Name</th><th style=`"padding:8px 12px;`">Slug</th><th style=`"padding:8px 12px;`">Color</th><th style=`"padding:8px 12px;`">Description</th></tr>$htmlRows</table></div>"
   Write-XY @{ html = @{ title = 'Tags'; content = $htmlContent; caption = "$resultCount tag(s) found" } }
   $headers = @('ID', 'Name', 'Slug', 'Color', 'Description')
   Export-ListData -Title 'NetBox Tags' -Headers $headers -Rows $exportRows -Caption "$resultCount tag(s) found" -BaseName 'netbox_tags' -Cwd $Cwd
@@ -2237,12 +2236,12 @@ function Invoke-GetTagById {
   Write-XYProgress 0.4 "Fetching tag $id..."
   $result = (Invoke-NetBoxAPI -Endpoint "extras/tags/$id/")
   $colorLink = Format-TagColorLink (Get-SafeProperty $result 'color')
-  $html = "<div class=`"markdown-body`"><table><tr><th>Property</th><th>Value</th></tr>"
-  $html += "<tr><td>ID</td><td>$($result.id)</td></tr>"
-  $html += "<tr><td>Name</td><td>$(ConvertTo-HtmlSafe (Get-SafeProperty $result 'name'))</td></tr>"
-  $html += "<tr><td>Slug</td><td>$(ConvertTo-HtmlSafe (Get-SafeProperty $result 'slug'))</td></tr>"
-  $html += "<tr><td>Color</td><td>$colorLink</td></tr>"
-  $html += "<tr><td>Description</td><td>$(ConvertTo-HtmlSafe (Get-SafeProperty $result 'description'))</td></tr>"
+  $html = "<div class=`"markdown-body`"><table style=`"width:100%;border-collapse:collapse;`"><tr><th style=`"padding:8px 12px;`">Property</th><th style=`"padding:8px 12px;`">Value</th></tr>"
+  $html += "<tr><td style=`"padding:8px 12px;`">ID</td><td style=`"padding:8px 12px;`">$($result.id)</td></tr>"
+  $html += "<tr><td style=`"padding:8px 12px;`">Name</td><td style=`"padding:8px 12px;`">$(ConvertTo-HtmlSafe (Get-SafeProperty $result 'name'))</td></tr>"
+  $html += "<tr><td style=`"padding:8px 12px;`">Slug</td><td style=`"padding:8px 12px;`">$(ConvertTo-HtmlSafe (Get-SafeProperty $result 'slug'))</td></tr>"
+  $html += "<tr><td style=`"padding:8px 12px;`">Color</td><td style=`"padding:8px 12px;`">$colorLink</td></tr>"
+  $html += "<tr><td style=`"padding:8px 12px;`">Description</td><td style=`"padding:8px 12px;`">$(ConvertTo-HtmlSafe (Get-SafeProperty $result 'description'))</td></tr>"
   $html += "</table></div>"
   Write-XY @{ html = @{ title = 'Tag Details'; content = $html; caption = "Tag $(Get-SafeProperty $result 'name')" } }
   return @{ tool = 'getTagById'; data = $result }
@@ -2258,11 +2257,11 @@ function Invoke-GetTagByName {
   if ($found.Count -eq 0) { throw "No tags found matching '$name'." }
   if ($found.Count -eq 1) {
     $colorLink = Format-TagColorLink (Get-SafeProperty $found[0] 'color')
-    $html = "<div class=`"markdown-body`"><table><tr><th>Property</th><th>Value</th></tr>"
-    $html += "<tr><td>ID</td><td>$($found[0].id)</td></tr>"
-    $html += "<tr><td>Name</td><td>$(ConvertTo-HtmlSafe (Get-SafeProperty $found[0] 'name'))</td></tr>"
-    $html += "<tr><td>Slug</td><td>$(ConvertTo-HtmlSafe (Get-SafeProperty $found[0] 'slug'))</td></tr>"
-    $html += "<tr><td>Color</td><td>$colorLink</td></tr>"
+    $html = "<div class=`"markdown-body`"><table style=`"width:100%;border-collapse:collapse;`"><tr><th style=`"padding:8px 12px;`">Property</th><th style=`"padding:8px 12px;`">Value</th></tr>"
+    $html += "<tr><td style=`"padding:8px 12px;`">ID</td><td style=`"padding:8px 12px;`">$($found[0].id)</td></tr>"
+    $html += "<tr><td style=`"padding:8px 12px;`">Name</td><td style=`"padding:8px 12px;`">$(ConvertTo-HtmlSafe (Get-SafeProperty $found[0] 'name'))</td></tr>"
+    $html += "<tr><td style=`"padding:8px 12px;`">Slug</td><td style=`"padding:8px 12px;`">$(ConvertTo-HtmlSafe (Get-SafeProperty $found[0] 'slug'))</td></tr>"
+    $html += "<tr><td style=`"padding:8px 12px;`">Color</td><td style=`"padding:8px 12px;`">$colorLink</td></tr>"
     $html += "</table></div>"
     Write-XY @{ html = @{ title = 'Tag Details'; content = $html; caption = "Tag $(Get-SafeProperty $found[0] 'name')" } }
     return @{ tool = 'getTagByName'; data = $found[0] }
@@ -2270,9 +2269,9 @@ function Invoke-GetTagByName {
   $htmlRows = ''
   foreach ($item in $found) {
     $colorLink = Format-TagColorLink (Get-SafeProperty $item 'color')
-    $htmlRows += "<tr><td>$($item.id)</td><td>$(ConvertTo-HtmlSafe (Get-SafeProperty $item 'name'))</td><td>$(ConvertTo-HtmlSafe (Get-SafeProperty $item 'slug'))</td><td>$colorLink</td></tr>"
+    $htmlRows += "<tr><td style=`"padding:8px 12px;`">$($item.id)</td><td style=`"padding:8px 12px;`">$(ConvertTo-HtmlSafe (Get-SafeProperty $item 'name'))</td><td style=`"padding:8px 12px;`">$(ConvertTo-HtmlSafe (Get-SafeProperty $item 'slug'))</td><td style=`"padding:8px 12px;`">$colorLink</td></tr>"
   }
-  $htmlContent = "<div class=`"markdown-body`"><table><tr><th>ID</th><th>Name</th><th>Slug</th><th>Color</th></tr>$htmlRows</table></div>"
+  $htmlContent = "<div class=`"markdown-body`"><table style=`"width:100%;border-collapse:collapse;`"><tr><th style=`"padding:8px 12px;`">ID</th><th style=`"padding:8px 12px;`">Name</th><th style=`"padding:8px 12px;`">Slug</th><th style=`"padding:8px 12px;`">Color</th></tr>$htmlRows</table></div>"
   Write-XY @{ html = @{ title = "Tags matching '$name'"; content = $htmlContent; caption = "$($found.Count) tag(s) found" } }
   return @{ tool = 'getTagByName'; count = $found.Count; data = $found }
 }
@@ -2288,9 +2287,9 @@ function Invoke-GetTagByDescription {
   $htmlRows = ''
   foreach ($item in $found) {
     $colorLink = Format-TagColorLink (Get-SafeProperty $item 'color')
-    $htmlRows += "<tr><td>$($item.id)</td><td>$(ConvertTo-HtmlSafe (Get-SafeProperty $item 'name'))</td><td>$colorLink</td><td>$(ConvertTo-HtmlSafe (Get-SafeProperty $item 'description'))</td></tr>"
+    $htmlRows += "<tr><td style=`"padding:8px 12px;`">$($item.id)</td><td style=`"padding:8px 12px;`">$(ConvertTo-HtmlSafe (Get-SafeProperty $item 'name'))</td><td style=`"padding:8px 12px;`">$colorLink</td><td style=`"padding:8px 12px;`">$(ConvertTo-HtmlSafe (Get-SafeProperty $item 'description'))</td></tr>"
   }
-  $htmlContent = "<div class=`"markdown-body`"><table><tr><th>ID</th><th>Name</th><th>Color</th><th>Description</th></tr>$htmlRows</table></div>"
+  $htmlContent = "<div class=`"markdown-body`"><table style=`"width:100%;border-collapse:collapse;`"><tr><th style=`"padding:8px 12px;`">ID</th><th style=`"padding:8px 12px;`">Name</th><th style=`"padding:8px 12px;`">Color</th><th style=`"padding:8px 12px;`">Description</th></tr>$htmlRows</table></div>"
   Write-XY @{ html = @{ title = "Tags matching description '$(ConvertTo-HtmlSafe $description)'"; content = $htmlContent; caption = "$($found.Count) tag(s) found" } }
   return @{ tool = 'getTagByDescription'; count = $found.Count; data = $found }
 }
@@ -2308,11 +2307,11 @@ function Invoke-CreateTag {
   $desc = Get-Param $Params 'newTagDescription'; if ($desc) { $body.description = $desc }
   $result = Invoke-NetBoxAPI -Endpoint 'extras/tags/' -Method 'POST' -Body $body
   $colorLink = Format-TagColorLink (Get-SafeProperty $result 'color')
-  $html = "<div class=`"markdown-body`"><table><tr><th>Property</th><th>Value</th></tr>"
-  $html += "<tr><td>ID</td><td>$($result.id)</td></tr>"
-  $html += "<tr><td>Name</td><td>$(ConvertTo-HtmlSafe (Get-SafeProperty $result 'name'))</td></tr>"
-  $html += "<tr><td>Slug</td><td>$(ConvertTo-HtmlSafe (Get-SafeProperty $result 'slug'))</td></tr>"
-  $html += "<tr><td>Color</td><td>$colorLink</td></tr>"
+  $html = "<div class=`"markdown-body`"><table style=`"width:100%;border-collapse:collapse;`"><tr><th style=`"padding:8px 12px;`">Property</th><th style=`"padding:8px 12px;`">Value</th></tr>"
+  $html += "<tr><td style=`"padding:8px 12px;`">ID</td><td style=`"padding:8px 12px;`">$($result.id)</td></tr>"
+  $html += "<tr><td style=`"padding:8px 12px;`">Name</td><td style=`"padding:8px 12px;`">$(ConvertTo-HtmlSafe (Get-SafeProperty $result 'name'))</td></tr>"
+  $html += "<tr><td style=`"padding:8px 12px;`">Slug</td><td style=`"padding:8px 12px;`">$(ConvertTo-HtmlSafe (Get-SafeProperty $result 'slug'))</td></tr>"
+  $html += "<tr><td style=`"padding:8px 12px;`">Color</td><td style=`"padding:8px 12px;`">$colorLink</td></tr>"
   $html += "</table></div>"
   Write-XY @{ html = @{ title = 'Tag Created'; content = $html; caption = "Successfully created tag $(Get-SafeProperty $result 'name')" } }
   return @{ tool = 'createTag'; data = $result }
@@ -2330,10 +2329,10 @@ function Invoke-DeleteTag {
   Write-XYProgress 0.6 "Deleting tag $label..."
   Invoke-NetBoxAPI -Endpoint "extras/tags/$id/" -Method 'DELETE'
   $colorLink = Format-TagColorLink (Get-SafeProperty $existing 'color')
-  $html = "<div class=`"markdown-body`"><table><tr><th>Property</th><th>Value</th></tr>"
-  $html += "<tr><td>ID</td><td>$($existing.id)</td></tr>"
-  $html += "<tr><td>Name</td><td>$(ConvertTo-HtmlSafe $label)</td></tr>"
-  $html += "<tr><td>Color</td><td>$colorLink</td></tr>"
+  $html = "<div class=`"markdown-body`"><table style=`"width:100%;border-collapse:collapse;`"><tr><th style=`"padding:8px 12px;`">Property</th><th style=`"padding:8px 12px;`">Value</th></tr>"
+  $html += "<tr><td style=`"padding:8px 12px;`">ID</td><td style=`"padding:8px 12px;`">$($existing.id)</td></tr>"
+  $html += "<tr><td style=`"padding:8px 12px;`">Name</td><td style=`"padding:8px 12px;`">$(ConvertTo-HtmlSafe $label)</td></tr>"
+  $html += "<tr><td style=`"padding:8px 12px;`">Color</td><td style=`"padding:8px 12px;`">$colorLink</td></tr>"
   $html += "</table></div>"
   Write-XY @{ html = @{ title = 'Tag Deleted'; content = $html; caption = "Successfully deleted tag $label" } }
   return @{ tool = 'deleteTag'; deleted = $true; data = $existing }

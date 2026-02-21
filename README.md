@@ -3,7 +3,7 @@
 
 # xyOps NetBox DCIM Plugin
 
-[![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](https://github.com/talder/xyOps-Netbox-DCIM/releases)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](https://github.com/talder/xyOps-Netbox-DCIM/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PowerShell](https://img.shields.io/badge/PowerShell-7.0+-blue.svg)](https://github.com/PowerShell/PowerShell)
 [![NetBox](https://img.shields.io/badge/NetBox-4.5-0098ff.svg)](https://docs.netbox.dev/)
@@ -191,7 +191,7 @@ Configure the following secrets in the xyOps Secret Vault:
 | | Get by Name | Find by name (partial match) |
 | | Get by Description | Search by partial description match |
 | | Create | Create a new tag |
-|| | Delete | Delete a tag by NetBox ID |
+| | Delete | Delete a tag by NetBox ID |
 | **Regions** | List, Get by ID/Name/Description, Create, Delete | Hierarchical geographic regions (6 tools) |
 | **Site Groups** | List, Get by ID/Name/Description, Create, Delete | Logical site groupings (6 tools) |
 | **Locations** | List, Get by ID/Name/Description, Create, Delete | Physical locations within sites (6 tools) |
@@ -727,7 +727,7 @@ Configure the following secrets in the xyOps Secret Vault:
 | Data Path | Text | - | Dot-path to value in previous job data |
 | Name | Text | - | Name for the new tag |
 | Slug | Text | - | URL-friendly slug (auto-generated if empty) |
-| Color | Text | 9e9e9e | Hex color code without # (e.g., `ff5722`) |
+|| Color | Color Picker | #9e9e9e | Pick a color or enter hex code |
 | Description | Text | - | Description for the tag |
 
 ### Delete Tag
@@ -759,7 +759,7 @@ Manage physical locations within sites (buildings, floors, rooms, cages). Locati
 
 ## Device Role Tools
 
-Manage device functional roles (e.g., Access Switch, Router, Firewall). Device roles include a color field displayed with the same color picker and clickable color links as tags. Tools: List, Get by ID, Get by Name, Get by Description, Create, Delete.
+Manage device functional roles (e.g., Access Switch, Router, Firewall). Device roles include a color field with a color picker on create, displayed as color name with hex code. Tools: List, Get by ID, Get by Name, Get by Description, Create, Delete.
 
 ---
 
@@ -1118,15 +1118,18 @@ This project is licensed under the MIT License. See the [LICENSE.md](LICENSE.md)
 
 ## Version History
 
-### v3.0.0 (2026-02-20)
+### v1.3.0 (2026-02-21)
 - Expanded to **171 tools** across **31 categories** (+101 new tools, +19 new categories)
 - **New High-Value categories**: Regions (6), Site Groups (6), Locations (6), Device Roles (6), Rack Roles (6), Cables (4), Inventory Items (6)
 - **New Medium-Value categories**: Console Ports (5), Console Server Ports (5), Power Ports (5), Power Outlets (5), Power Panels (6), Power Feeds (5), Front Ports (5), Rear Ports (5), Device Bays (5), Module Types (6), Modules (4), Module Bays (5)
 - Generic object resolver (`Resolve-NBGeneric`) for flexible name/slug/ID resolution
 - Color field support for Device Roles and Rack Roles (same as Tags)
 - Cable creation with automatic interface termination resolution
+- Alphabetically sorted tool dropdown for easier navigation
+- Tag color display upgraded to inline color swatch bars (replacing color-hex.com links)
+- Tag HTML tables now use full-width layout with increased cell padding
 
-### v2.0.0 (2026-02-20)
+### v1.2.0 (2026-02-20)
 - Expanded to **70 granular tools** across 12 categories
 - Added **Manufacturers** (6), **Device Types** (6), **Platforms** (6), **Contacts** (6), **Contact Roles** (6), **Contact Groups** (6), **Contact Assignments** (4), **Tags** (6)
 - New resolvers: Manufacturer, Contact, Contact Role, Contact Group

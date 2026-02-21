@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [3.0.0] — 2026-02-20
+## [1.3.0] — 2026-02-21
 
 ### Added
 - Expanded to **171 tools** across **31 categories** (+101 new tools, +19 new categories)
@@ -18,6 +18,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Comprehensive port type selections for console, power, front, and rear ports
 - Power draw tracking (maximum/allocated watts) for power ports
 - Module management (types, bays, installed modules)
+- Alphabetically sorted tool dropdown for easier navigation
+
+### Changed
+- Tag color display upgraded from color-hex.com links to inline color swatch bars (using HTML `style` attribute)
+- Tag HTML tables now use full-width layout with increased cell padding
 
 ---
 
@@ -37,6 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Tenancy API integration for contact management
 - Extras API integration for tag management
 - Contact assignment support with priority levels (primary, secondary, tertiary, inactive)
+- Tag color enhancements: color picker on create, clickable color links in HTML output, color name resolver for NetBox's 27 built-in colors
 
 ---
 
